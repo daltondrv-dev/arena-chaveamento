@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Organize torneios de eliminação simples para até 32 equipes. Sorteie a chave e acompanhe os vencedores até a final."><title>Arena — Gerador de chaveamento</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <a class="brand" href="./index.html" aria-label="Arena, início"><span>✦</span> ARENA</a>
+    <span class="tag">ELIMINAÇÃO SIMPLES · ATÉ 32 TIMES</span>
+  </header>
+  <main>
+    <section id="registration" aria-labelledby="registration-title">
+      <div class="intro"><h1 id="registration-title">Gerador de <span>chaveamento</span></h1><p>Monte um torneio com até 32 solos ou duplas e acompanhe cada confronto até a final.</p><button class="secondary" id="demo-button" type="button">Experimentar com 10 equipes →</button></div><div class="registration-grid">
+        <section class="panel" aria-labelledby="form-title">
+          <p class="eyebrow">01 / INSCRIÇÕES</p><h2 id="form-title">Quem vai competir?</h2>
+          <form id="entry-form">
+            <label for="entry-mode">Formato da inscrição</label>
+            <select id="entry-mode"><option value="solo">Solo</option><option value="duo">Dupla</option></select>
+            <label for="name-one" id="name-one-label">Nome do participante</label>
+            <input id="name-one" maxlength="50" required autocomplete="off" placeholder="Ex.: Alex Silva">
+            <div id="second-player" hidden><label for="name-two">Nome do segundo participante</label><input id="name-two" maxlength="50" autocomplete="off" placeholder="Ex.: Bia Santos"></div>
+            <button id="add-button" class="primary" type="submit">Adicionar participante <span aria-hidden="true">＋</span></button>
+          </form>
+          <p class="hint">Cada solo ou dupla ocupa uma vaga. Os dados ficam apenas nesta página e são perdidos ao recarregar.</p>
+        </section>
+        <section class="panel roster-panel" aria-labelledby="roster-title">
+          <div class="section-heading"><div><p class="eyebrow">02 / COMPETIDORES</p><h2 id="roster-title">Na disputa</h2></div><span id="entry-count" class="count">0 / 32</span></div>
+          <p id="empty-roster" class="empty">A arena está esperando.<br>Adicione o primeiro participante para começar.</p>
+          <ol id="entry-list" class="entry-list"></ol>
+          <div class="roster-footer"><p id="draw-summary" class="hint">Cadastre pelo menos 2 participantes.</p><button id="draw-button" class="primary" disabled>Encerrar Inscrições e Sortear <span aria-hidden="true">→</span></button></div>
+        </section>
+      </div>
+    </section>
+    <section id="tournament" hidden aria-labelledby="tournament-title">
+      <div class="tournament-heading"><div><p class="eyebrow">O CAMINHO ATÉ O TÍTULO</p><h1 id="tournament-title">A disputa está aberta.</h1><p id="tournament-summary"></p></div><button id="reset-button" class="secondary">Voltar às inscrições</button></div>
+      <p class="hint">Clique no vencedor de cada confronto para avançar. Alterar um resultado limpa os resultados seguintes que dependem dele. Deslize horizontalmente para explorar a chave.</p>
+      <div class="bracket-viewport" role="region" aria-label="Chaveamento do torneio, rolável horizontalmente" tabindex="0"><div id="bracket" class="bracket"></div></div>
+      <div id="champion" class="champion" hidden aria-live="polite"></div>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+  <footer>ARENA <span>Um confronto de cada vez.</span></footer>
+</body>
+</html>
+
