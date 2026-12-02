@@ -44,6 +44,7 @@ form .primary { margin-top:24px; }
 .remove-button { border:0; background:transparent; color:var(--muted); padding:9px; font-size:20px; }
 .remove-button:hover { color:#ff9696; }
 .roster-footer { margin-top:auto; padding-top:20px; }
+#clear-entries { align-self:flex-start; margin-top:16px; }
 .status { color:var(--accent); min-height:24px; font-size:14px; }
 footer { display:flex; justify-content:space-between; padding-top:28px; padding-bottom:28px; color:var(--muted); border-top:1px solid #242c39; font-size:11px; letter-spacing:1px; }
 .tournament-heading { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:48px; }

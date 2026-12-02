@@ -127,6 +127,7 @@ function initApp() {
       $('entry-list').append(row);
     });
     const count = state.entries.length;
+    $('clear-entries').hidden = count === 0;
     $('demo-button').hidden = count > 0;
     $('empty-roster').hidden = count > 0;
     $('entry-count').textContent = `${count} / 32`;
@@ -262,6 +263,14 @@ function initApp() {
     renderBracket();
     $('reset-button').focus();
     announce('Chave sorteada! Os byes já avançaram automaticamente.');
+  });
+
+  $('clear-entries').addEventListener('click', () => {
+    if (!window.confirm('Remover todos os participantes da lista de inscrições?')) return;
+    state.entries = [];
+    renderEntries();
+    $('name-one').focus();
+    announce('Lista de participantes limpa. As inscrições estão abertas.');
   });
 
   $('reset-button').addEventListener('click', () => {
